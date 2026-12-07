@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090817">
+  <title>NOVA AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-orb">✦</span><span>NOVA <b>AI</b><small>YOUR AI COMPANION</small></span></div>
+      <button class="primary full" id="newChatBtn">＋ New chat</button>
+      <div class="side-label">RECENT CHATS</div>
+      <div id="history" class="history"></div>
+      <div class="sidebar-bottom">
+        <button class="side-action" id="settingsBtn">⚙ Settings</button>
+        <span class="version">NOVA AI · v2.0</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="menuBtn" aria-label="Menu">☰</button>
+        <div class="top-title">NOVA AI <span class="online-dot"></span></div>
+        <div class="top-actions">
+          <select id="provider" aria-label="AI engine">
+            <option value="hybrid">Hybrid AI</option>
+            <option value="gemini">Gemini</option>
+            <option value="openai">OpenAI</option>
+          </select>
+          <button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button>
+        </div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="hero-orb"><span>✦</span></div>
+          <p class="eyebrow">YOUR INTELLIGENT COMPANION</p>
+          <h1>Hello, I'm <em>NOVA</em>.</h1>
+          <p class="welcome-copy">আজ কী নিয়ে কথা বলতে চাও? আমি সাহায্য করতে প্রস্তুত।</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="আমাকে একটি সুন্দর বাংলা গল্প শোনাও।"><b>♡ একটু গল্প করি</b><small>একটি সুন্দর গল্প</small></button>
+            <button class="suggestion" data-prompt="একটি আধুনিক ওয়েবসাইটের HTML, CSS ও JavaScript কোড লেখো।"><b>⌘ Coding assistant</b><small>কোড লিখতে সাহায্য</small></button>
+            <button class="suggestion" data-prompt="কৃত্রিম বুদ্ধিমত্তা সহজ বাংলায় বুঝিয়ে দাও।"><b>✧ নতুন কিছু শিখি</b><small>সহজ ব্যাখ্যা</small></button>
+            <button class="suggestion" data-prompt="এই মুহূর্তে লাইভ খবর যাচাই করতে কীভাবে পারি?"><b>◉ Current information</b><small>তথ্য যাচাই</small></button>
+          </div>
+        </div>
+        <div id="messages" class="messages"></div>
+      </section>
+
+      <section class="composer-wrap">
+        <div id="imagePreview" class="image-preview"></div>
+        <div class="composer">
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          <button class="icon-btn attach" id="attachBtn" title="Attach image">＋</button>
+          <textarea id="prompt" rows="1" placeholder="NOVA-কে কিছু জিজ্ঞেস করো..."></textarea>
+          <button class="icon-btn mic" id="micBtn" title="Voice input">🎙</button>
+          <button class="send-btn" id="sendBtn" aria-label="Send">➤</button>
+        </div>
+        <p class="disclaimer">NOVA AI ভুল করতে পারে। গুরুত্বপূর্ণ তথ্য যাচাই করে নাও।</p>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog" class="dialog-head"><h2>Settings</h2><button class="icon-btn">✕</button></form>
+    <label>AI personality
+      <select id="personality">
+        <option value="friendly">Friendly</option><option value="romantic">Romantic & cute</option>
+        <option value="professional">Professional</option><option value="funny">Funny</option>
+        <option value="teacher">Teacher</option>
+      </select>
+    </label>
+    <label>Accent colour
+      <select id="accent">
+        <option value="#9b7aff">Violet</option><option value="#318ee8">Blue</option>
+        <option value="#e35caa">Pink</option><option value="#19a98b">Emerald</option>
+      </select>
+    </label>
+    <label>Voice
+      <select id="voiceChoice"><option value="female">Female voice (if available)</option><option value="male">Male voice (if available)</option><option value="default">System default</option></select>
+    </label>
+    <button id="testVoice" class="primary full" type="button">Test voice</button>
+    <button id="clearHistory" class="danger full" type="button">Delete all chats</button>
+    <p class="settings-note">Voice availability depends on the browser and device. API keys are managed on the server, not here.</p>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
